@@ -10,6 +10,7 @@ type TgWebApp = {
   initDataUnsafe: { user?: TgUser }
   ready: () => void
   expand: () => void
+  openTelegramLink?: (url: string) => void
 }
 
 declare global {
@@ -36,4 +37,10 @@ export function getTgProfile() {
 
 export function getInitData() {
   return window.Telegram?.WebApp?.initData ?? ''
+}
+
+export function openTelegramLink(url: string) {
+  const wa = window.Telegram?.WebApp
+  if (wa?.openTelegramLink) wa.openTelegramLink(url)
+  else window.open(url, '_blank', 'noopener')
 }

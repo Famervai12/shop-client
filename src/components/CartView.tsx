@@ -18,7 +18,7 @@ export function CartView({ onCheckout, onShop }: { onCheckout: () => void; onSho
   }
 
   return (
-    <div className="flex animate-in fade-in slide-in-from-right-4 flex-col gap-3 p-4 duration-300">
+    <div className="mx-auto flex max-w-xl animate-in fade-in slide-in-from-right-4 flex-col gap-3 p-4 duration-300">
       {items.map(({ product, qty }) => (
         <Card key={product.id} className="flex-row items-center gap-3 p-3 shadow-sm">
           <div className={`flex size-14 shrink-0 items-center justify-center border-[3px] border-border text-3xl ${product.color}`}>
@@ -44,7 +44,7 @@ export function CartView({ onCheckout, onShop }: { onCheckout: () => void; onSho
       ))}
       <Card className="gap-3 bg-yellow-light p-4">
         <div className="flex justify-between text-lg font-extrabold">
-          <span>Total</span>
+          <span>Subtotal</span>
           <span>{fmt(total)}</span>
         </div>
         <Button size="lg" onClick={onCheckout}>Checkout</Button>

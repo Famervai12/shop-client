@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react'
-import { Check, Copy, Loader2 } from 'lucide-react'
+import { Check, Copy, Loader2, MessageCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { FEE, SUPPORT_USERNAME } from '@/data/config'
 import type { CartItem } from '@/lib/cart-state'
 import { fmt } from '@/lib/format'
-import { getTgProfile } from '@/lib/telegram'
+import { calcFee } from '@/lib/pricing'
+import { getTgProfile, openTelegramLink } from '@/lib/telegram'
 import { BINANCE_PAY_ID, submitOrder } from '@/lib/orders'
 
 type Props = { items: CartItem[]; onDone: (orderId: string) => void }
@@ -21,19 +24,22 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 
 export function Checkout({ items, onDone }: Props) {
   const tg = getTgProfile()
-  const total = items.reduce((s, i) => s + i.qty * i.product.price, 0)
+  const subtotal = items.reduce((s, i) => s + i.qty * i.product.price, 0)
+  const fee = calcFee(subtotal)
+  const total = subtotal + fee
   const [form, setForm] = useState({
     name: tg.name,
     telegramUsername: tg.username,
     email: '',
     password: '',
     whatsapp: '',
+    note: '',
   })
   const [busy, setBusy] = useState(false)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
 
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) =>
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [k]: e.target.value }))
 
   const copy = async () => {
@@ -51,7 +57,7 @@ export function Checkout({ items, onDone }: Props) {
     setBusy(true)
     setError('')
     try {
-      const { id } = await submitOrder({ ...form, items, total })
+      const { id } = await submitOrder({ ...form, items, subtotal, fee, total })
       onDone(id)
     } catch {
       setError('Could not place the order. Please try again.')
@@ -60,7 +66,7 @@ export function Checkout({ items, onDone }: Props) {
   }
 
   return (
-    <form onSubmit={submit} className="flex animate-in fade-in slide-in-from-bottom-4 flex-col gap-4 p-4 duration-300">
+    <form onSubmit={submit} className="mx-auto flex max-w-xl animate-in fade-in slide-in-from-bottom-4 flex-col gap-4 p-4 duration-300">
       <Card className="gap-2 p-4 shadow-sm">
         <h2 className="font-extrabold">Order summary</h2>
         {items.map(({ product, qty }) => (
@@ -69,8 +75,18 @@ export function Checkout({ items, onDone }: Props) {
             <span className="font-bold">{fmt(product.price * qty)}</span>
           </div>
         ))}
-        <div className="mt-1 flex justify-between border-t-[3px] border-border pt-2 text-lg font-extrabold">
-          <span>Total</span>
+        <div className="mt-1 flex justify-between border-t-[3px] border-border pt-2 text-sm">
+          <span>Subtotal</span>
+          <span className="font-bold">{fmt(subtotal)}</span>
+        </div>
+        {fee > 0 && (
+          <div className="flex justify-between text-sm">
+            <span>{FEE.label}</span>
+            <span className="font-bold">{fmt(fee)}</span>
+          </div>
+        )}
+        <div className="flex justify-between text-lg font-extrabold">
+          <span>Total to pay</span>
           <span>{fmt(total)}</span>
         </div>
       </Card>
@@ -89,9 +105,20 @@ export function Checkout({ items, onDone }: Props) {
         <Field label="Password">
           <Input required type="password" value={form.password} onChange={set('password')} placeholder="Password" autoComplete="new-password" />
         </Field>
-        <Field label="WhatsApp number">
+        <Field label="WhatsApp number (emergency contact)">
           <Input required type="tel" value={form.whatsapp} onChange={set('whatsapp')} placeholder="+8801XXXXXXXXX" autoComplete="tel" />
         </Field>
+        <Field label="Anything you want to tell us? (optional)">
+          <Textarea value={form.note} onChange={set('note')} placeholder="Your message…" />
+        </Field>
+      </Card>
+
+      <Card className="gap-3 bg-blue-light p-4 shadow-sm">
+        <h2 className="font-extrabold">Need help?</h2>
+        <p className="text-sm">Questions about your order? Message our support on Telegram.</p>
+        <Button type="button" variant="outline" onClick={() => openTelegramLink(`https://t.me/${SUPPORT_USERNAME}`)}>
+          <MessageCircle /> Support @{SUPPORT_USERNAME}
+        </Button>
       </Card>
 
       <Card className="gap-3 bg-yellow-light p-4 shadow-sm">

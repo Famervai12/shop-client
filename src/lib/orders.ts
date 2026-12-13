@@ -6,7 +6,10 @@ export type OrderPayload = {
   email: string
   password: string
   whatsapp: string
+  note: string
   items: CartItem[]
+  subtotal: number
+  fee: number
   total: number
 }
 
