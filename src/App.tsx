@@ -33,8 +33,12 @@ function Shop() {
   const reset = () => setStack([{ name: 'shop' }])
 
   const viewKey = view.name === 'product' ? `product-${view.id}` : view.name
-  useEffect(initTelegram, [])
-  useEffect(() => window.scrollTo({ top: 0 }), [viewKey])
+  useEffect(() => {
+    initTelegram()
+  }, [])
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [viewKey])
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()

@@ -17,6 +17,7 @@ export function BannerCarousel({ onOpen }: { onOpen: (productId: string) => void
           <button
             key={b.id}
             type="button"
+            data-slot="plain"
             onClick={() => b.productId && onOpen(b.productId)}
             className={cn('flex w-full shrink-0 items-center justify-between gap-4 p-5 text-left sm:p-8', b.color)}
           >
@@ -34,9 +35,10 @@ export function BannerCarousel({ onOpen }: { onOpen: (productId: string) => void
           <button
             key={b.id}
             type="button"
+            data-slot="plain"
             aria-label={`Slide ${n + 1}`}
             onClick={() => setI(n)}
-            className={cn('h-2 border-2 border-border transition-all', n === i ? 'w-6 bg-foreground' : 'w-2 bg-card')}
+            className={cn('h-2 min-h-0 border-2 border-border p-0 shadow-none transition-all', n === i ? 'w-6 bg-foreground' : 'w-2 bg-card')}
           />
         ))}
       </div>

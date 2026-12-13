@@ -30,7 +30,7 @@ export function ProductCard({ product, index, onOpen, onAdd, onBuy }: Props) {
       className="animate-in fade-in slide-in-from-bottom-3 gap-0 border-2 p-0 shadow-sm transition-all duration-300 fill-mode-both hover:-translate-y-1 hover:shadow-lg"
       style={{ animationDelay: `${index * 50}ms` }}
     >
-      <button type="button" onClick={() => onOpen(product)} className="flex flex-1 flex-col text-left">
+      <button type="button" data-slot="plain" onClick={() => onOpen(product)} className="flex flex-1 flex-col text-left">
         <div className={cn('relative flex aspect-square items-center justify-center border-b-2 border-border text-3xl sm:text-6xl', product.color)}>
           {product.emoji}
           {pct > 0 && (
@@ -48,10 +48,10 @@ export function ProductCard({ product, index, onOpen, onAdd, onBuy }: Props) {
         </div>
       </button>
       <div className="grid grid-cols-2 gap-1 p-1.5 pt-0 sm:gap-2 sm:p-3 sm:pt-0">
-        <Button size="sm" variant="outline" onClick={add} aria-label="Add to cart" className={cn('h-7 px-0 sm:h-9', added && 'bg-green')}>
+        <Button size="sm" variant="outline" onClick={add} aria-label="Add to cart" className={cn('h-7 px-0 shadow-none sm:h-9', added && 'bg-green')}>
           {added ? <Check /> : <ShoppingCart />}
         </Button>
-        <Button size="sm" onClick={() => onBuy(product)} className="h-7 px-0 text-[11px] sm:h-9 sm:text-sm">
+        <Button size="sm" onClick={() => onBuy(product)} className="h-7 px-0 text-[11px] shadow-none sm:h-9 sm:text-sm">
           Buy
         </Button>
       </div>
