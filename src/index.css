@@ -1,1 +1,226 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  --ink: #000;
+  --text: #000;
+  --surface: #fff;
+  --surface-2: #f5f0e8;
+  --bg: #fffdf5;
+  --yellow: #ffd23f;
+  --yellow-light: #fff3c4;
+  --pink: #ff6b6b;
+  --pink-light: #ffe0e0;
+  --blue: #74b9ff;
+  --blue-light: #e3f2fd;
+  --green: #88d498;
+  --green-light: #e8f5e9;
+  --orange: #ffa552;
+  --purple: #b8a9fa;
+  --cyan: #7fdbda;
+  --neu-shadow-sm: 3px 3px 0 0 var(--ink);
+  --neu-shadow: 5px 5px 0 0 var(--ink);
+  --neu-shadow-lg: 8px 8px 0 0 var(--ink);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --primary: var(--yellow);
+  --primary-foreground: #000;
+  --secondary: var(--blue);
+  --secondary-foreground: #000;
+  --muted: var(--surface-2);
+  --muted-foreground: #444;
+  --accent: var(--green);
+  --accent-foreground: #000;
+  --destructive: #ff4444;
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--blue);
+  --radius: 0;
+  --font-heading: "Syne", "Arial Black", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --ink: #f3f3f6;
+  --text: #ececed;
+  --surface: #1f1e28;
+  --surface-2: #2b2a37;
+  --bg: #14131a;
+  --yellow-light: #2a2512;
+  --pink-light: #2d191e;
+  --blue-light: #14202f;
+  --green-light: #13271b;
+  --background: var(--bg);
+  --foreground: var(--text);
+  --card: var(--surface);
+  --card-foreground: var(--text);
+  --popover: var(--surface);
+  --popover-foreground: var(--text);
+  --muted: var(--surface-2);
+  --muted-foreground: #b5b5bf;
+  --border: var(--ink);
+  --input: var(--ink);
+  --ring: var(--blue);
+}
+
+@theme inline {
+  --color-yellow: var(--yellow);
+  --color-yellow-light: var(--yellow-light);
+  --color-pink: var(--pink);
+  --color-pink-light: var(--pink-light);
+  --color-blue: var(--blue);
+  --color-blue-light: var(--blue-light);
+  --color-green: var(--green);
+  --color-green-light: var(--green-light);
+  --color-orange: var(--orange);
+  --color-purple: var(--purple);
+  --color-cyan: var(--cyan);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --shadow-xs: var(--neu-shadow-sm);
+  --shadow-sm: var(--neu-shadow-sm);
+  --shadow-md: var(--neu-shadow);
+  --shadow-lg: var(--neu-shadow-lg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  background: var(--yellow);
+  color: #000;
+}
+
+::selection {
+  background: var(--yellow);
+  color: #000;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:not([data-slot]),
+[role="button"]:not([data-slot]) {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: var(--neu-shadow-sm);
+  cursor: pointer;
+  transition:
+    box-shadow 120ms ease,
+    transform 120ms ease;
+}
+
+button:not([data-slot]):hover,
+[role="button"]:not([data-slot]):hover {
+  box-shadow: 1px 1px 0 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+
+button:not([data-slot]):active,
+[role="button"]:not([data-slot]):active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+input,
+select,
+textarea {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--neu-shadow-sm);
+}
+
+[data-slot="card"],
+[data-slot="dialog-content"],
+[data-slot="popover-content"],
+[data-slot="dropdown-menu-content"],
+[data-slot="select-content"],
+[data-slot="tooltip-content"] {
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: var(--neu-shadow);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
